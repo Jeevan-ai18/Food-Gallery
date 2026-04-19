@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Gallery – Taste the Fire. Experience the Biryani.</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════ LOADER ═══════════════════════════════════ -->
+  <div id="loader">
+    <div class="pot-anim">🍲</div>
+    <div class="loader-text">Food Gallery</div>
+  </div>
+
+  <!-- ═══════════════════════════════════ OVERLAY ══════════════════════════════════ -->
+  <div id="overlay" onclick="closeCart()"></div>
+
+  <!-- ═══════════════════════════════════ NAV ══════════════════════════════════════ -->
+  <nav id="mainNav">
+    <div class="nav-logo">🔥 FOOD GALLERY</div>
+    <ul class="nav-links">
+      <li><a onclick="scrollToSection('biryani')">Biryani</a></li>
+      <li><a onclick="scrollToSection('tandoori')">Tandoori</a></li>
+      <li><a onclick="scrollToSection('shawarma')">Shawarma</a></li>
+      <li><a onclick="scrollToSection('rolls')">Rolls</a></li>
+      <li><a onclick="scrollToSection('specials')">Specials</a></li>
+    </ul>
+    <button class="nav-cta" onclick="openCart()">🛒 Order Now</button>
+  </nav>
+
+  <!-- ═══════════════════════════════════ HERO ═════════════════════════════════════ -->
+  <section id="hero">
+    <div class="glow-ring" style="width:300px;height:300px;left:50%;top:50%;transform:translate(-50%,-50%);animation-delay:0s"></div>
+    <div class="glow-ring" style="width:200px;height:200px;left:50%;top:50%;transform:translate(-50%,-50%);animation-delay:1.5s"></div>
+    <div id="particles"></div>
+
+    <div class="hero-content">
+      <div class="hero-tag">✦ Modern Indian Restaurant ✦</div>
+      <h1 class="hero-title">
+        Taste the Fire.
+        <span class="fire-text">Experience the Biryani.</span>
+      </h1>
+      <p class="hero-sub">Crafted with ancient spices. Served with modern soul.</p>
+
+      <div class="rotating-dishes">
+        <div class="dish-pill active">🍛 Hyderabadi Biryani</div>
+        <div class="dish-pill">🍗 Chicken Tikka</div>
+        <div class="dish-pill">🥙 Special Shawarma</div>
+        <div class="dish-pill">🍖 Tandoori Chicken</div>
+        <div class="dish-pill">🍗 Leg Piece Biryani</div>
+      </div>
+
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="scrollToSection('biryani')">🍽 View Menu</button>
+        <button class="btn-secondary" onclick="scrollToSection('location')">📍 Find Us</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ CATEGORY NAV ════════════════════════════ -->
+  <div class="cat-nav" id="catNav">
+    <button class="cat-tab active" onclick="scrollToSection('biryani');setTab(this)">🍛 Biryani</button>
+    <button class="cat-tab" onclick="scrollToSection('tandoori');setTab(this)">🔥 Tandoori</button>
+    <button class="cat-tab" onclick="scrollToSection('shawarma');setTab(this)">🥙 Shawarma</button>
+    <button class="cat-tab" onclick="scrollToSection('rolls');setTab(this)">🌯 Rolls</button>
+    <button class="cat-tab" onclick="scrollToSection('specials');setTab(this)">⭐ Specials</button>
+    <button class="cat-tab" onclick="scrollToSection('deals')">🏷 Deals</button>
+  </div>
+
+  <!-- ═══════════════════════════════════ DEALS ════════════════════════════════════ -->
+  <section class="deals-section" id="deals">
+    <div style="text-align:center;margin-bottom:30px">
+      <div class="section-label">Limited Time</div>
+      <h2 class="section-title">🏷 Today's Hot Deals</h2>
+    </div>
+    <div class="deals-wrap">
+      <div class="deals-track" id="dealsTrack"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ BIRYANI ══════════════════════════════════ -->
+  <section id="biryani" style="padding-top:20px">
+    <div class="menu-section">
+      <div class="section-header reveal">
+        <div class="section-label">Slow-Cooked Perfection</div>
+        <h2 class="section-title">🍛 Biryani</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="search-wrap reveal">
+        <input class="search-input" id="biryaniSearch" placeholder="🔍  Search biryani..." oninput="filterCards('biryani', this.value)" />
+      </div>
+      <div class="filter-bar reveal">
+        <button class="filter-btn active" onclick="filterTag(this,'biryani','all')">All</button>
+        <button class="filter-btn" onclick="filterTag(this,'biryani','veg')">🌿 Veg</button>
+        <button class="filter-btn" onclick="filterTag(this,'biryani','nonveg')">🍗 Non-Veg</button>
+        <button class="filter-btn" onclick="filterTag(this,'biryani','popular')">🔥 Popular</button>
+        <button class="filter-btn" onclick="filterTag(this,'biryani','spicy')">🌶 Spicy</button>
+      </div>
+      <div class="menu-grid" id="biryaniGrid"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ TANDOORI ═════════════════════════════════ -->
+  <section id="tandoori" class="tandoori-section">
+    <div class="flame-bg"></div>
+    <div class="menu-section">
+      <div class="section-header reveal">
+        <div class="section-label">From the Clay Oven</div>
+        <h2 class="section-title">🔥 Tandoori</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="menu-grid" id="tandooriGrid"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ SHAWARMA ═════════════════════════════════ -->
+  <section id="shawarma">
+    <div class="menu-section">
+      <div class="section-header reveal">
+        <div class="section-label">Spinning Since Day One</div>
+        <h2 class="section-title">🥙 Shawarma</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="shawarma-feature reveal">
+        <div class="shawarma-visual">
+          <div class="shawarma-spit"></div>
+          <div class="shawarma-meat"></div>
+          <div class="shawarma-flame">🔥</div>
+        </div>
+        <div>
+          <p class="shawarma-heading">Hand-carved. Flame-kissed.</p>
+          <p class="shawarma-body">Our shawarma is slow-roasted on a vertical spit for hours, layered with secret spices, wrapped in love. Every bite is a journey through the streets of Beirut.</p>
+        </div>
+      </div>
+      <div class="menu-grid" id="shawarmaGrid"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ ROLLS ════════════════════════════════════ -->
+  <section id="rolls" class="rolls-section">
+    <div class="menu-section">
+      <div class="section-header reveal">
+        <div class="section-label">Wrapped in Flavour</div>
+        <h2 class="section-title">🌯 Rolls</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="menu-grid" id="rollsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ SPECIALS ═════════════════════════════════ -->
+  <section id="specials">
+    <div class="menu-section">
+      <div class="section-header reveal">
+        <div class="section-label">Chef's Pride</div>
+        <h2 class="section-title">⭐ Chicken Masala Specials</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="spotlight-grid" id="specialsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ LEADERBOARD ══════════════════════════════ -->
+  <div class="menu-section">
+    <div class="section-header reveal">
+      <div class="section-label">Fan Favourites</div>
+      <h2 class="section-title">🏆 Most Loved Dishes</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="leaderboard-wrap" id="leaderboard"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════ WHY US ═══════════════════════════════════ -->
+  <div class="menu-section">
+    <div class="section-header reveal">
+      <div class="section-label">Our Promise</div>
+      <h2 class="section-title">Why Choose Food Gallery?</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal stagger-1">
+        <span class="why-icon">🏆</span>
+        <div class="why-title">Award-Winning Biryani</div>
+        <p class="why-desc">Slow-cooked for 4 hours with premium basmati rice and hand-picked spices from the finest farms.</p>
+      </div>
+      <div class="why-card reveal stagger-2">
+        <span class="why-icon">🔥</span>
+        <div class="why-title">Live Fire Cooking</div>
+        <p class="why-desc">Every tandoori piece is cooked in traditional clay ovens at 480°C for that authentic charred perfection.</p>
+      </div>
+      <div class="why-card reveal stagger-3">
+        <span class="why-icon">⚡</span>
+        <div class="why-title">Lightning Delivery</div>
+        <p class="why-desc">Hot, fresh food at your doorstep in 30 minutes or your next order is on us.</p>
+      </div>
+      <div class="why-card reveal stagger-4">
+        <span class="why-icon">💎</span>
+        <div class="why-title">Premium Ingredients</div>
+        <p class="why-desc">No compromises. Farm-fresh chicken, authentic spice blends, and pure ghee in every dish.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ REVIEWS ══════════════════════════════════ -->
+  <div class="menu-section">
+    <div class="section-header reveal">
+      <div class="section-label">What People Say</div>
+      <h2 class="section-title">⭐ Customer Reviews</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="reviews-grid" id="reviewsGrid"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════ INSTAGRAM ════════════════════════════════ -->
+  <div class="menu-section">
+    <div class="section-header reveal">
+      <div class="section-label">@foodgallery</div>
+      <h2 class="section-title">📸 Food Gallery</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="insta-grid" id="instaGrid"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════ LOCATION ═════════════════════════════════ -->
+  <section id="location">
+    <div class="location-section reveal">
+      <div class="location-info">
+        <div class="location-title">Find Us</div>
+        <div class="location-detail">
+          <span class="loc-icon">📍</span>
+          <span class="loc-text">123, Spice Street, Near Central Park,<br />Hyderabad, Telangana 500001</span>
+        </div>
+        <div class="location-detail">
+          <span class="loc-icon">🕐</span>
+          <span class="loc-text">Mon–Sun: 11:00 AM – 11:00 PM</span>
+        </div>
+        <div class="location-detail">
+          <span class="loc-icon">📞</span>
+          <span class="loc-text">+91 98765 43210</span>
+        </div>
+        <div class="action-btns">
+          <button class="call-btn">📞 Call Now</button>
+          <button class="reserve-btn">🍽 Reserve Table</button>
+        </div>
+      </div>
+      <div class="map-placeholder">🗺️</div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ FOOTER ═══════════════════════════════════ -->
+  <footer>
+    <div class="footer-logo">🔥 FOOD GALLERY</div>
+    <p>Taste the Fire. Experience the Biryani.</p>
+    <p class="footer-copy">© 2025 Food Gallery. All rights reserved. Crafted with 🔥 and ❤️</p>
+  </footer>
+
+  <!-- ═══════════════════════════════════ CART DRAWER ══════════════════════════════ -->
+  <div id="cart-drawer">
+    <div class="cart-header">
+      <div class="cart-title">🛒 Your Order</div>
+      <button class="cart-close" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="empty-cart">
+        <span class="empty-cart-icon">🍽️</span>
+        <p class="empty-cart-text">Your cart is empty.<br />Add something delicious!</p>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <span class="cart-total-price" id="cartTotal">₹0</span>
+      </div>
+      <button class="checkout-btn" onclick="checkout()">✓ Place Order</button>
+      <button class="whatsapp-btn" onclick="whatsappOrder()">📱 Order via WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ CART FAB ═════════════════════════════════ -->
+  <button id="cart-fab" onclick="openCart()">
+    🛒
+    <div id="cart-count">0</div>
+  </button>
+
+  <!-- ═══════════════════════════════════ SCRIPTS ══════════════════════════════════ -->
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

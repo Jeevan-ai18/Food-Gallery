@@ -1,0 +1,158 @@
+/* ============================================================
+   responsive.css — Breakpoints & Mobile-First Overrides
+   Food Gallery Restaurant Website
+   ============================================================ */
+
+/* --- Tablet (≤ 900px) ------------------------------------- */
+@media (max-width: 900px) {
+  .why-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .spotlight-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+
+  .shawarma-feature {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .shawarma-body {
+    max-width: 100%;
+  }
+}
+
+/* --- Mobile (≤ 768px) ------------------------------------- */
+@media (max-width: 768px) {
+  /* Navigation */
+  .nav-links { display: none; }
+
+  #mainNav {
+    padding: 0 1rem;
+  }
+
+  /* Hero */
+  .hero-title { font-size: 32px; }
+  .hero-sub   { font-size: 14px; }
+
+  .hero-btns {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+    max-width: 280px;
+    text-align: center;
+  }
+
+  /* Menu Grid */
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .card-img-wrap { height: 140px; font-size: 52px; }
+
+  /* Sections */
+  .menu-section { padding: 50px 1rem; }
+
+  /* Category Nav */
+  .cat-tab { padding: 14px 16px; font-size: 11px; }
+
+  /* Why Grid */
+  .why-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  /* Reviews */
+  .reviews-grid { grid-template-columns: 1fr; }
+
+  /* Cart Drawer */
+  #cart-drawer { width: 100vw; }
+
+  /* Deals */
+  .deals-section { padding: 40px 1rem; }
+
+  /* Location */
+  .location-section { padding: 24px; margin: 0 1rem 40px; }
+
+  /* Search */
+  .search-input { width: 100%; max-width: 100%; }
+
+  /* Spotlight grid */
+  .spotlight-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* --- Small Mobile (≤ 480px) ------------------------------- */
+@media (max-width: 480px) {
+  /* Single column menu */
+  .menu-grid { grid-template-columns: 1fr; }
+
+  /* Spotlight single column */
+  .spotlight-grid { grid-template-columns: 1fr 1fr; }
+
+  /* Why single column */
+  .why-grid { grid-template-columns: 1fr; }
+
+  /* Hero */
+  .hero-title { font-size: 26px; }
+
+  .rotating-dishes {
+    gap: 8px;
+  }
+
+  .dish-pill {
+    font-size: 11px;
+    padding: 5px 12px;
+  }
+
+  /* Section titles */
+  .section-title { font-size: 24px; }
+
+  /* Cat FAB */
+  #cart-fab {
+    bottom: 16px;
+    right: 16px;
+    width: 52px;
+    height: 52px;
+    font-size: 20px;
+  }
+
+  /* Filter bar */
+  .filter-bar { gap: 8px; }
+  .filter-btn { padding: 7px 14px; font-size: 11px; }
+
+  /* Insta grid */
+  .insta-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* --- Landscape Mobile ------------------------------------- */
+@media (max-width: 768px) and (orientation: landscape) {
+  #hero {
+    height: auto;
+    min-height: 100vh;
+    padding: 100px 1rem 60px;
+  }
+}
+
+/* --- Large Desktop (≥ 1400px) ----------------------------- */
+@media (min-width: 1400px) {
+  .menu-section {
+    max-width: 1400px;
+  }
+
+  .menu-grid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+
+  .hero-title { font-size: 90px; }
+}

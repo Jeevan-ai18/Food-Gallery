@@ -1,0 +1,694 @@
+/* ============================================================
+   components.css — Buttons, Cards, Badges, Cart UI, etc.
+   Food Gallery Restaurant Website
+   ============================================================ */
+
+/* --- Buttons ---------------------------------------------- */
+.btn-primary {
+  background: linear-gradient(135deg, var(--fire), var(--ember));
+  color: white;
+  border: none;
+  padding: 14px 36px;
+  border-radius: var(--radius-pill);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 15px 40px rgba(255,69,0,0.4);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 14px 36px;
+  border-radius: var(--radius-pill);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: all var(--transition-base);
+}
+
+.btn-secondary:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(212,160,23,0.05);
+}
+
+.nav-cta {
+  background: linear-gradient(135deg, var(--fire), var(--ember));
+  color: white;
+  padding: 8px 20px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  animation: orderPulse 2s ease-in-out infinite;
+}
+
+.nav-cta:hover { transform: scale(1.05); }
+
+/* --- Hero Tag & Pills ------------------------------------- */
+.hero-tag {
+  display: inline-block;
+  background: rgba(212,160,23,0.15);
+  border: 1px solid rgba(212,160,23,0.4);
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  padding: 6px 20px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 24px;
+  animation: tagGlow 2s ease-in-out infinite;
+}
+
+.rotating-dishes {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.dish-pill {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  animation: pillFloat 3s ease-in-out infinite;
+  transition: all var(--transition-base);
+}
+
+.dish-pill:nth-child(2) { animation-delay: 0.3s; }
+.dish-pill:nth-child(3) { animation-delay: 0.6s; }
+.dish-pill:nth-child(4) { animation-delay: 0.9s; }
+.dish-pill:nth-child(5) { animation-delay: 1.2s; }
+
+.dish-pill.active,
+.dish-pill:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(212,160,23,0.1);
+}
+
+/* --- Category Tabs ---------------------------------------- */
+.cat-tab {
+  flex-shrink: 0;
+  padding: 16px 24px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all var(--transition-base);
+}
+
+.cat-tab:hover,
+.cat-tab.active {
+  color: var(--fire);
+  border-bottom-color: var(--fire);
+}
+
+/* --- Filter Bar ------------------------------------------- */
+.filter-bar {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.filter-btn {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 8px 20px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: all var(--transition-base);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: rgba(255,107,43,0.15);
+  border-color: var(--fire);
+  color: var(--fire);
+}
+
+/* --- Search Bar ------------------------------------------- */
+.search-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.search-input {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 12px 20px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  width: 300px;
+  outline: none;
+  transition: border-color var(--transition-base);
+}
+
+.search-input:focus { border-color: var(--gold); }
+.search-input::placeholder { color: var(--muted); }
+
+/* --- Menu Card -------------------------------------------- */
+.menu-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition:
+    transform var(--transition-spring),
+    box-shadow 0.4s ease,
+    border-color var(--transition-base);
+  position: relative;
+}
+
+.menu-card:hover {
+  transform: translateY(-8px) rotateX(2deg) rotateY(1deg);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.5), 0 0 30px rgba(255,107,43,0.1);
+  border-color: rgba(212,160,23,0.4);
+}
+
+.card-img-wrap {
+  height: 180px;
+  background: #222;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 70px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.4s ease;
+}
+
+.menu-card:hover .card-img-wrap { transform: scale(1.05); }
+
+.card-img-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(24,24,24,0.8) 0%, transparent 50%);
+}
+
+/* --- Card Steam on Hover ---------------------------------- */
+.card-steam {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  opacity: 0;
+  transition: opacity var(--transition-base);
+  z-index: 2;
+}
+
+.menu-card:hover .card-steam { opacity: 1; }
+
+.steam-wisp {
+  width: 6px;
+  background: linear-gradient(to top, rgba(255,255,255,0.4), transparent);
+  border-radius: 3px;
+  height: 20px;
+  animation: steamWisp 1.5s ease-out infinite;
+}
+
+.steam-wisp:nth-child(2) { animation-delay: 0.3s; height: 25px; }
+.steam-wisp:nth-child(3) { animation-delay: 0.6s; height: 15px; }
+
+/* --- Badges ----------------------------------------------- */
+.badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 10px;
+}
+
+.badge-chef    { background: linear-gradient(135deg, #D4A017, #FF6B2B); color: #000; }
+.badge-popular { background: rgba(255,69,0,0.85);  color: #fff; }
+.badge-new     { background: rgba(30,180,100,0.85); color: #fff; }
+
+/* --- Card Body -------------------------------------------- */
+.card-body { padding: 16px; }
+
+.card-name {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+
+.card-desc {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.spice-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.spice-label {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.spice-dots { display: flex; gap: 3px; }
+
+.spice-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  transition: background var(--transition-base);
+}
+
+.spice-dot.hot {
+  background: var(--fire);
+  box-shadow: 0 0 4px rgba(255,107,43,0.6);
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-price {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.add-btn {
+  background: linear-gradient(135deg, var(--fire), var(--ember));
+  color: white;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  line-height: 1;
+}
+
+.add-btn:hover {
+  transform: scale(1.15) rotate(90deg);
+  box-shadow: 0 0 15px rgba(255,107,43,0.5);
+}
+
+/* --- Spotlight Cards (Specials) --------------------------- */
+.spotlight-card {
+  background: radial-gradient(ellipse at 50% 0%, rgba(212,160,23,0.1) 0%, var(--card-bg) 60%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px 16px;
+  text-align: center;
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+
+.spotlight-card:hover {
+  background: radial-gradient(ellipse at 50% 0%, rgba(212,160,23,0.2) 0%, var(--card-bg) 60%);
+  border-color: var(--gold);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 20px rgba(212,160,23,0.1);
+}
+
+.spotlight-icon  { font-size: 48px; margin-bottom: 12px; display: block; }
+.spotlight-name  { font-family: var(--font-serif); font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.spotlight-sub   { font-size: 11px; color: var(--muted); }
+.spotlight-price { margin-top: 12px; color: var(--gold); font-family: var(--font-serif); font-size: 18px; font-weight: 700; }
+
+/* --- Deals Card ------------------------------------------- */
+.deal-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(212,160,23,0.3);
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.deal-badge {
+  display: inline-block;
+  background: var(--fire);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+.deal-name  { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.deal-price { font-family: var(--font-serif); color: var(--gold); font-size: 20px; font-weight: 700; }
+.deal-old   { color: var(--muted); text-decoration: line-through; font-size: 13px; margin-left: 8px; }
+
+/* --- Why Cards -------------------------------------------- */
+.why-card {
+  text-align: center;
+  padding: 32px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card-bg);
+  transition: border-color var(--transition-base), transform var(--transition-base);
+}
+
+.why-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+
+.why-icon  { font-size: 40px; margin-bottom: 16px; display: block; }
+.why-title { font-family: var(--font-serif); font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+.why-desc  { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+/* --- Review Cards ----------------------------------------- */
+.review-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+}
+
+.stars { color: var(--gold); font-size: 14px; margin-bottom: 12px; letter-spacing: 2px; }
+
+.review-text {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 16px;
+  font-style: italic;
+}
+
+.reviewer { display: flex; align-items: center; gap: 10px; }
+
+.reviewer-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--fire), var(--gold));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: white;
+}
+
+.reviewer-name { font-size: 13px; font-weight: 600; color: var(--text); }
+.reviewer-loc  { font-size: 11px; color: var(--muted); }
+
+/* --- Instagram Cells -------------------------------------- */
+.insta-cell {
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  background: var(--card-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: transform var(--transition-base), border-color var(--transition-base);
+  overflow: hidden;
+  position: relative;
+}
+
+.insta-cell::after {
+  content: 'View';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,107,43,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 1px;
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.insta-cell:hover::after { opacity: 1; }
+.insta-cell:hover { transform: scale(1.05); border-color: var(--fire); }
+
+/* --- Leaderboard Item ------------------------------------- */
+.leader-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  margin-bottom: 10px;
+  transition: border-color var(--transition-base), transform var(--transition-base);
+}
+
+.leader-item:hover { border-color: var(--gold); transform: translateX(6px); }
+
+.leader-rank {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--fire);
+  width: 30px;
+}
+
+.leader-rank.gold-rank { color: var(--gold); }
+.leader-icon  { font-size: 28px; }
+.leader-name  { flex: 1; font-size: 15px; font-weight: 600; }
+.leader-orders { font-size: 12px; color: var(--muted); }
+.leader-price { font-family: var(--font-serif); color: var(--gold); font-size: 18px; font-weight: 700; }
+
+/* --- Shawarma Visual -------------------------------------- */
+.shawarma-spit {
+  width: 8px;
+  height: 180px;
+  background: linear-gradient(180deg, #888, #444);
+  border-radius: 4px;
+  position: absolute;
+  z-index: 2;
+}
+
+.shawarma-meat {
+  width: 80px;
+  height: 150px;
+  background: linear-gradient(180deg, #8B3A0F, #C0521F, #7A2E08);
+  border-radius: 40px;
+  position: absolute;
+  animation: shawarmaRotate 8s linear infinite;
+  box-shadow: 0 0 20px rgba(192,82,31,0.4);
+  overflow: hidden;
+}
+
+.shawarma-meat::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 10px,
+    rgba(0,0,0,0.1) 10px,
+    rgba(0,0,0,0.1) 12px
+  );
+}
+
+.shawarma-flame {
+  position: absolute;
+  bottom: -20px;
+  font-size: 32px;
+  animation: flameFlicker 0.5s ease-in-out infinite alternate;
+}
+
+/* --- Location Detail -------------------------------------- */
+.location-title { font-family: var(--font-serif); font-size: 28px; font-weight: 700; margin-bottom: 16px; }
+
+.location-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.loc-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+.loc-text  { font-size: 14px; color: var(--muted); line-height: 1.5; }
+
+.action-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+
+.call-btn {
+  background: rgba(37,211,102,0.15);
+  color: #25D366;
+  border: 1px solid rgba(37,211,102,0.3);
+  padding: 10px 24px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.call-btn:hover { background: rgba(37,211,102,0.25); }
+
+.reserve-btn {
+  background: rgba(212,160,23,0.15);
+  color: var(--gold);
+  border: 1px solid rgba(212,160,23,0.3);
+  padding: 10px 24px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reserve-btn:hover { background: rgba(212,160,23,0.25); }
+
+/* --- Cart UI ---------------------------------------------- */
+.cart-title { font-family: var(--font-serif); font-size: 20px; font-weight: 700; }
+
+.cart-close {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  color: var(--text);
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.cart-close:hover { background: rgba(255,107,43,0.2); }
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: rgba(255,255,255,0.04);
+  border-radius: var(--radius-md);
+  margin-bottom: 10px;
+}
+
+.cart-item-icon { font-size: 28px; }
+.cart-item-name { font-size: 13px; font-weight: 600; flex: 1; }
+.cart-item-price { font-size: 14px; color: var(--gold); font-weight: 700; }
+
+.qty-ctrl { display: flex; align-items: center; gap: 8px; }
+
+.qty-btn {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: rgba(255,107,43,0.2);
+  border: 1px solid rgba(255,107,43,0.4);
+  color: var(--fire);
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transition: all 0.2s;
+}
+
+.qty-btn:hover { background: rgba(255,107,43,0.4); }
+.qty-num { font-size: 14px; font-weight: 700; min-width: 20px; text-align: center; }
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.cart-total-price { color: var(--gold); font-family: var(--font-serif); font-size: 22px; }
+
+.checkout-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--fire), var(--ember));
+  color: white;
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.checkout-btn:hover {
+  transform: scale(1.02);
+  box-shadow: 0 8px 25px rgba(255,69,0,0.4);
+}
+
+.whatsapp-btn {
+  width: 100%;
+  padding: 12px;
+  background: rgba(37,211,102,0.15);
+  color: #25D366;
+  border: 1px solid rgba(37,211,102,0.3);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 10px;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.whatsapp-btn:hover { background: rgba(37,211,102,0.25); }
+
+/* --- Empty Cart ------------------------------------------- */
+.empty-cart { text-align: center; padding: 40px; color: var(--muted); }
+.empty-cart-icon { font-size: 50px; margin-bottom: 12px; display: block; }
+.empty-cart-text { font-size: 14px; }
